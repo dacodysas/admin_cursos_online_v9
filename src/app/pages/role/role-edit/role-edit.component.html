@@ -1,0 +1,38 @@
+<div class="modal-header">
+    <h4 class="modal-title">Editar Rol: {{ name }}</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss()"></button>
+</div>
+
+<div class="modal-body">
+    <form>
+        <div class="fv-row mb-7">
+            <label class="fs-6 fw-bold form-label mb-2">Nombre del permiso</label>
+            <input type="text" class="form-control form-control-solid" name="name" [(ngModel)]="name" placeholder="Ej: Administrador" />
+        </div>
+
+        <div class="fv-row">
+            <label class="fs-6 fw-bold form-label mb-2">Permisos del Rol</label>
+            <div class="table-responsive">
+                <table class="table align-middle table-row-dashed fs-6 gy-5">
+                    <tbody class="text-gray-600 fw-bold">
+                        <tr *ngFor="let permission of all_permissions">
+                            <td class="text-gray-800">{{ permission.name }}</td>
+                            <td>
+                                <div class="form-check form-check-sm form-check-custom form-check-solid">
+                                    <input class="form-check-input" type="checkbox" 
+                                           [checked]="permissions.includes(permission.name)"
+                                           (change)="addPermission(permission.name)" />
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-light" (click)="activeModal.dismiss()">Cancelar</button>
+    <button type="button" class="btn btn-primary" (click)="store()">Guardar Cambios</button>
+</div>

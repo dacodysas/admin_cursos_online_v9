@@ -1,0 +1,32 @@
+//
+// Theme style
+//
+
+// Initialize
+@import "init";
+
+// Components
+@import "./core/components/components";
+@import "components/components";
+
+// Layout
+@import "./core/layout/base/layout";
+@import "layout/layout";
+.cke_notification_warning {
+  display: none !important;
+}
+
+// .transition-hover {
+//     transition: color 0.3s ease;
+// }
+// .input-group-solid:hover .transition-hover {
+//     color: #009ef7 !important; /* Azul primario de Metronic */
+// }
+// .hover-border-primary:hover {
+//     border-color: #009ef7 !important;
+//     transition: border-color 0.3s ease;
+// }
+
+
+
+

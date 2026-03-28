@@ -1,0 +1,85 @@
+<div class="post d-flex flex-column-fluid" id="kt_post">
+    <div id="kt_content_container" class="container-xxl">
+        <div class="row g-5 g-xl-10">
+            
+            <div class="col-xl-4">
+                <div class="card card-flush h-xl-100 shadow-sm">
+                    <div class="card-header rounded bgi-no-repeat bgi-size-cover bgi-position-y-top bgi-position-x-center align-items-start h-200px" 
+                         style="background-color: #1297deb0;">
+                        <h3 class="card-title align-items-start flex-column text-white pt-10">
+                            <span class="fw-bolder fs-2x mb-3">Hola, Administrador</span>
+                            <span class="fs-6 text-white opacity-75">Tienes el control de la academia</span>
+                        </h3>
+                    </div>
+                    
+                    <div class="card-body mt-n15">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="bg-body shadow-sm rounded-2 px-6 py-5 border border-gray-100">
+                                    <i class="ki-duotone ki-user fs-2x text-primary d-block mb-2"><span class="path1"></span><span class="path2"></span></i>
+                                    <span class="text-gray-800 fw-boldest fs-2">{{ total_users }}</span>
+                                    <span class="text-gray-400 d-block fw-bold fs-7">Usuarios</span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="bg-body shadow-sm rounded-2 px-6 py-5 border border-gray-100">
+                                    <i class="ki-duotone ki-abstract-26 fs-2x text-success d-block mb-2"><span class="path1"></span><span class="path2"></span></i>
+                                    <span class="text-gray-800 fw-boldest fs-2">{{ total_categories }}</span>
+                                    <span class="text-gray-400 d-block fw-bold fs-7">Categorías</span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="bg-body shadow-sm rounded-2 px-6 py-5 border border-gray-100">
+                                    <i class="ki-duotone ki-book-open fs-2x text-info d-block mb-2"><span class="path1"></span><span class="path2"></span></i>
+                                    <span class="text-gray-800 fw-boldest fs-2">{{ total_courses }}</span>
+                                    <span class="text-gray-400 d-block fw-bold fs-7">Cursos</span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="bg-body shadow-sm rounded-2 px-6 py-5 border border-gray-100">
+                                    <i class="ki-duotone ki-dollar fs-2x text-warning d-block mb-2"><span class="path1"></span><span class="path2"></span></i>
+                                    <span class="text-gray-800 fw-boldest fs-2">{{ total_sales | number }}</span>
+                                    <span class="text-gray-400 d-block fw-bold fs-7">Ventas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-8 mb-5 mb-xl-10">
+                <div class="card card-flush h-xl-100 shadow-sm">
+                    <div class="card-header pt-7">
+                        <h3 class="card-title align-items-start flex-column">
+                            <span class="card-label fw-boldest text-gray-800 fs-2">Today’s Course</span>
+                            <span class="text-gray-400 mt-1 fw-bold fs-6">4 lessons, 3 hours 45 minutes</span>
+                        </h3>
+                    </div>
+                    <div class="card-body pt-5">
+                        <div class="d-flex align-items-center bg-light-primary rounded p-5 mb-7">
+                            <div class="flex-grow-1 me-2">
+                                <a href="#" class="fw-boldest text-gray-800 text-hover-primary fs-6">Ruby on Rails</a>
+                                <span class="text-muted fw-bold d-block">3 Topics • 1 Speakers • 50 Min</span>
+                            </div>
+                            <span class="fw-boldest text-primary py-1">72 students</span>
+                        </div>
+
+                        <div class="d-flex align-items-center bg-light-warning rounded p-5">
+                            <div class="flex-grow-1 me-2">
+                                <a href="#" class="fw-boldest text-gray-800 text-hover-primary fs-6">UI/UX Design Masterclass</a>
+                                <span class="text-muted fw-bold d-block">5 Topics • 2 Speakers • 120 Min</span>
+                            </div>
+                            <span class="fw-boldest text-warning py-1">137 students</span>
+                        </div>
+                        
+                        <div class="mt-10 d-flex flex-stack">
+                            <a href="#" class="btn btn-sm btn-light-primary fw-bolder px-6">View All Courses</a>
+                            <button class="btn btn-sm btn-primary fw-bolder px-6 modal-toggle" data-bs-toggle="modal" data-bs-target="#kt_modal_create_app">Create New</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        </div>
+    </div>

@@ -1,0 +1,28 @@
+<div class="modal-content">
+    <div class="modal-header">
+        <h2 class="fw-bolder">Permisos Especiales: {{ USER_SELECTED?.name }}</h2>
+        <div class="btn btn-icon btn-sm btn-active-icon-primary" (click)="modal.dismiss()">
+            <i class="ki-duotone ki-cross fs-1"><span class="path1"></span><span class="path2"></span></i>
+        </div>
+    </div>
+
+    <div class="modal-body scroll-y mx-5 my-7">
+        <div class="row">
+            <div class="col-6 mb-5" *ngFor="let perm of all_permissions">
+                <div class="form-check form-check-custom form-check-solid">
+                    <input class="form-check-input" type="checkbox" 
+                           [checked]="isPermissionSelected(perm)" 
+                           (change)="togglePermission(perm)" />
+                    <label class="form-check-label fw-bold ps-3 text-capitalize">
+                        {{ perm.replace('_', ' ') }}
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light" (click)="modal.dismiss()">Cancelar</button>
+        <button type="button" class="btn btn-primary" (click)="store()">Guardar Cambios</button>
+    </div>
+</div>

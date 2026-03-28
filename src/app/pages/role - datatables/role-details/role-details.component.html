@@ -1,0 +1,55 @@
+<div *ngIf="role$ | async as role">
+    <div class="d-flex flex-column flex-lg-row">
+        <div class="flex-column flex-lg-row-auto w-100 w-lg-200px w-xl-300px mb-10">
+            <div class="card card-flush">
+                <div class="card-header">
+                    <div class="card-title">
+                        <h2 class="mb-0">{{ role.name }}</h2>
+                    </div>
+                </div>
+                <div class="card-body pt-0">
+                    <div class="d-flex flex-column text-gray-600">              
+                        <ng-container *ngFor="let permission of role.permissions; let i = index">
+                            <div class="d-flex align-items-center py-2" *ngIf="i < 5">
+                                <span class="bullet bg-primary me-3"></span>
+                                {{ permission.name }}
+                            </div>
+                            <div class="d-flex align-items-center py-2" *ngIf="i === 5 && role.permissions.length > 5">
+                                <span class="bullet bg-primary me-3"></span>
+                                <em>and {{ role.permissions.length - 5 }} more...</em>
+                            </div>
+                        </ng-container>
+                    </div>
+                </div>
+                <div class="card-footer pt-0">
+                    <button type="button" 
+                        class="btn btn-light-primary" 
+                        (click)="editRole(role.id)">
+                        Editar Rol
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-lg-row-fluid ms-lg-10">
+            <div class="card card-flush mb-6 mb-xl-9">
+                <div class="card-header pt-5">
+                    <div class="card-title">
+                        <h2 class="d-flex align-items-center">Users Assigned
+                            <span class="text-gray-600 fs-6 ms-1">({{ role.users?.length }})</span>
+                        </h2>
+                    </div>
+                </div>
+                
+                
+                <div class="card-body pt-0">
+                    <app-crud 
+                        [datatableConfig]="datatableConfig"
+                        (editEvent)="roleUserEdit($event)" 
+                        (deleteEvent)="deleteUser($event)" 
+                        [reload]="reloadEvent"></app-crud>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
